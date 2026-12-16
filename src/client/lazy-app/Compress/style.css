@@ -4,17 +4,19 @@
   contain: strict;
   display: grid;
   overflow: hidden;
-  background: var(--off-black);
+  background: var(--night-900);
+  color: var(--ink-100);
   grid-template-rows: 190px minmax(0, 1fr);
   grid-template-areas:
     'tree'
     'opts';
 
-  --options-radius: 7px;
+  --options-radius: 10px;
+  --focus-ring: var(--accent-soft);
 
   @media (min-width: 600px) {
     grid-template-rows: minmax(0, 1fr);
-    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(
         300px,
         360px
       );
@@ -35,19 +37,19 @@
   padding: 0;
   min-height: 0;
   overflow: hidden;
-  border-right: 1px solid var(--black);
-  background: var(--off-black);
-  color: var(--white);
-  font-size: 1.2rem;
-  --main-theme-color: var(--blue);
-  --hot-theme-color: var(--deep-blue);
-  --header-text-color: var(--dark-text);
+  border-right: 1px solid var(--line-dark);
+  background: var(--night-950);
+  color: var(--ink-100);
+  font-size: 13px;
+  --main-theme-color: var(--accent);
+  --hot-theme-color: var(--accent-strong);
+  --header-text-color: var(--ink-100);
 
   @media (max-width: 599px) {
     height: 100%;
     max-height: 100%;
     border-right: 0;
-    border-bottom: 1px solid var(--black);
+    border-bottom: 1px solid var(--line-dark);
   }
 }
 
@@ -61,30 +63,41 @@
   gap: 8px;
   align-items: center;
   flex: 0 0 auto;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--black);
-  background: var(--main-theme-color);
-  color: var(--header-text-color);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-dark);
+  background: var(--night-900);
+  color: var(--ink-100);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .batch-count {
-  margin-left: 6px;
-  color: var(--off-black);
-  font-weight: bold;
+  margin-left: 8px;
+  color: var(--ink-400);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .batch-download {
   composes: unbutton from global;
-  border-radius: 4px;
-  background: var(--off-black);
-  color: var(--white);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
   font: inherit;
-  font-weight: bold;
-  padding: 0.45em 0.7em;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    background: var(--accent-strong);
+  }
 
   &:disabled {
-    color: rgba(255, 255, 255, 0.45);
-    background: rgba(0, 0, 0, 0.32);
+    color: var(--ink-400);
+    background: var(--night-800);
+    cursor: default;
   }
 }
 
@@ -93,29 +106,32 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   flex: 0 0 auto;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--black);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .batch-secondary-button {
   composes: unbutton from global;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
-  background: var(--dark-gray);
-  color: var(--white);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  background: var(--night-850);
+  color: var(--ink-100);
   font: inherit;
-  padding: 0.45em 0.7em;
+  padding: 8px 12px;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover,
-  &:focus {
-    background: rgba(255, 255, 255, 0.14);
+  &:focus-visible {
+    background: var(--night-800);
+    border-color: rgba(239, 233, 222, 0.16);
   }
 }
 
 .batch-settings {
   flex: 0 0 auto;
-  padding: 10px 12px 0;
-  color: rgba(255, 255, 255, 0.7);
+  padding: 12px 16px 0;
+  color: var(--ink-300);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -124,17 +140,17 @@
 .batch-select-all {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex: 0 0 auto;
-  padding: 8px 12px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .batch-progress {
   flex: 0 0 auto;
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.7);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--ink-300);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -147,29 +163,31 @@
   height: 0;
   min-height: 0;
   display: block;
-  padding: 6px;
+  padding: 8px;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
 
 .batch-tree-row {
   display: grid;
-  grid-template-columns: max-content 1.2em minmax(0, 1fr) max-content;
+  grid-template-columns: max-content 16px minmax(0, 1fr) max-content;
   align-items: center;
-  gap: 6px;
-  min-height: 28px;
+  gap: 8px;
+  min-height: 32px;
   box-sizing: border-box;
-  border-radius: 4px;
-  color: rgba(255, 255, 255, 0.86);
+  padding-right: 8px;
+  border-radius: 6px;
+  color: var(--ink-300);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--night-850);
+    color: var(--ink-100);
   }
 }
 
 .batch-tree-row-active {
-  background: rgba(45, 211, 255, 0.18);
-  color: var(--white);
+  background: var(--accent-wash);
+  color: var(--ink-100);
 }
 
 .batch-tree-name {
@@ -184,24 +202,26 @@
 
 .batch-tree-toggle {
   composes: unbutton from global;
-  width: 1.2em;
-  color: rgba(255, 255, 255, 0.62);
+  width: 16px;
+  color: var(--ink-400);
   font: inherit;
   text-align: center;
 }
 
 .batch-tree-size {
   justify-self: end;
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 0.92em;
+  color: var(--ink-400);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .options {
   position: relative;
-  color: #fff;
-  background: var(--off-black);
-  font-size: 1.2rem;
+  color: var(--ink-100);
+  background: var(--night-950);
+  font-size: 13px;
   width: 100%;
   max-height: 100%;
   overflow: hidden;
@@ -218,9 +238,9 @@
 }
 
 .options-1-theme {
-  --main-theme-color: var(--pink);
-  --hot-theme-color: var(--hot-pink);
-  --header-text-color: var(--white);
+  --main-theme-color: var(--accent);
+  --hot-theme-color: var(--accent-strong);
+  --header-text-color: var(--ink-100);
   --scroller-radius: var(--options-radius) var(--options-radius) 0 0;
 
   @media (min-width: 600px) {
@@ -229,9 +249,9 @@
 }
 
 .options-2-theme {
-  --main-theme-color: var(--blue);
-  --hot-theme-color: var(--deep-blue);
-  --header-text-color: var(--dark-text);
+  --main-theme-color: var(--accent);
+  --hot-theme-color: var(--accent-strong);
+  --header-text-color: var(--ink-100);
   --scroller-radius: var(--options-radius) var(--options-radius) 0 0;
 
   @media (min-width: 600px) {
@@ -279,45 +299,36 @@
 .back {
   composes: unbutton from global;
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: 16px;
+  bottom: 16px;
   z-index: 3;
   margin: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--night-850);
+  border: 1px solid var(--line-dark);
+  color: var(--ink-100);
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 
   & > svg {
-    width: 47px;
-    overflow: visible;
+    width: 18px;
+    height: 18px;
   }
 
-  &:focus .back-blob {
-    stroke: var(--deep-blue);
-    stroke-width: 5px;
-    animation: strokePulse 500ms ease forwards;
-  }
-
-  @media (min-width: 600px) {
-    margin: 14px;
-
-    & > svg {
-      width: 58px;
-    }
-  }
-}
-
-@keyframes strokePulse {
-  from {
-    stroke-width: 8px;
-  }
-  to {
-    stroke-width: 5px;
+  &:hover {
+    background: var(--night-800);
+    border-color: rgba(239, 233, 222, 0.16);
   }
 }
 
 .back-blob {
-  fill: var(--hot-pink);
-  opacity: 0.77;
-}
-
-.back-x {
-  fill: var(--white);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

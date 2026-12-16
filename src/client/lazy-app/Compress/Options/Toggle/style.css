@@ -5,24 +5,29 @@
 
 .track {
   --thumb-size: 14px;
-  background: var(--black);
+  background: var(--night-950);
+  border: 1px solid var(--line-dark);
   border-radius: 1000px;
-  width: 24px;
-  padding: 3px calc(var(--thumb-size) / 2 + 3px);
+  width: 36px;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 3px calc(var(--thumb-size) / 2 + 2px);
 }
 
 .checkbox:focus-within .track {
-  outline: white solid 2px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .thumb {
   position: relative;
   width: var(--thumb-size);
   height: var(--thumb-size);
-  background: var(--less-light-gray);
+  background: var(--ink-400);
   border-radius: 100%;
   transform: translateX(calc(var(--thumb-size) / -2));
   overflow: hidden;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &::before {
     content: '';
@@ -31,14 +36,14 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--main-theme-color);
+    background: var(--accent);
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
 .thumb-track {
-  transition: transform 200ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .real-checkbox {

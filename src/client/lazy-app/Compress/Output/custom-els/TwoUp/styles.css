@@ -2,11 +2,11 @@ two-up {
   display: grid;
   position: relative;
   --split-point: 0;
-  --track-color: rgb(0 0 0 / 0.6);
-  --thumb-background: var(--black);
-  --thumb-color: var(--accent-color);
-  --thumb-size: 62px;
-  --bar-size: 9px;
+  --track-color: var(--line-dark);
+  --thumb-background: var(--night-850);
+  --thumb-color: var(--ink-100);
+  --thumb-size: 48px;
+  --bar-size: 2px;
   --bar-touch-size: 30px;
 }
 
@@ -49,18 +49,16 @@ two-up[legacy-clip-compat] > :not(.two-up-handle) {
   width: var(--thumb-size);
   height: var(--thumb-size);
   background: var(--thumb-background);
-  border-radius: var(--thumb-size);
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
   color: var(--thumb-color);
   box-sizing: border-box;
-  padding: 0 calc(var(--thumb-size) * 0.24);
+  padding: 0 calc(var(--thumb-size) * 0.28);
 }
 
-.arrow-left {
-  fill: var(--pink);
-}
-
+.arrow-left,
 .arrow-right {
-  fill: var(--blue);
+  fill: var(--ink-300);
 }
 
 two-up[orientation='vertical'] .two-up-handle {
@@ -73,13 +71,10 @@ two-up[orientation='vertical'] .two-up-handle {
 two-up[orientation='vertical'] .two-up-handle::before {
   width: auto;
   height: var(--bar-size);
-  box-shadow: inset 0 calc(var(--bar-size) / 2) 0 rgba(0, 0, 0, 0.1),
-    0 1px 4px rgba(0, 0, 0, 0.4);
   margin: calc((var(--bar-touch-size) - var(--bar-size)) / 2) 0 0 0;
 }
 
 two-up[orientation='vertical'] .scrubber {
-  box-shadow: 1px 0 4px rgba(0, 0, 0, 0.1);
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 

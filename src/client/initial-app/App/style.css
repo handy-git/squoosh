@@ -19,25 +19,23 @@
       content: '';
       position: absolute;
       display: block;
-      left: 10px;
-      top: 10px;
-      right: 10px;
-      bottom: 10px;
-      border: 2px dashed #fff;
-      background-color: rgba(0, 0, 0, 0.1);
-      border-color: var(--pink);
-      border-radius: 10px;
+      left: 12px;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      border: 1px dashed var(--accent-soft);
+      background-color: rgba(18, 17, 15, 0.3);
+      border-radius: 12px;
       opacity: 0;
-      transform: scale(0.95);
-      transition: all 200ms ease-in;
-      transition-property: transform, opacity;
+      transform: scale(0.98);
+      transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
     &.drop-valid::after {
       opacity: 1;
       transform: scale(1);
-      transition-timing-function: ease-out;
     }
   }
 }

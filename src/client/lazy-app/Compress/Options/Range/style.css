@@ -3,10 +3,12 @@
   z-index: 0;
   display: grid;
   grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
 }
 
 .label-text {
-  color: #fff; /* TEMP */
+  color: var(--ink-300);
 }
 
 .range-wc-container {
@@ -25,23 +27,20 @@
   grid-column: 2 / 3;
 
   text-align: right;
-  background: transparent;
-  color: inherit;
+  background: var(--night-950);
+  color: var(--ink-100);
   font: inherit;
-  border: none;
-  padding: 2px 5px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 2px 8px;
   box-sizing: border-box;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--main-theme-color);
-  text-underline-position: under;
-  width: 54px;
+  width: 56px;
   position: relative;
-  left: 5px;
 
-  &:focus {
-    background: #fff;
-    color: #000;
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
   }
 
   /* Remove the number controls */

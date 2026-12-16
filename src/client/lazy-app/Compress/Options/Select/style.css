@@ -3,34 +3,38 @@
 }
 
 .builtin-select {
-  background: var(--black);
-  border-radius: 4px;
+  background: var(--night-950);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
   font: inherit;
-  padding: 7px 0;
-  padding-right: 25px;
-  padding-left: 10px;
+  padding: 8px 32px 8px 12px;
   -webkit-appearance: none;
   -moz-appearance: none;
-  border: none;
-  color: #fff;
+  color: var(--ink-100);
   width: 100%;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
 }
 
 .arrow {
   position: absolute;
-  right: 8px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  fill: #fff;
+  fill: var(--ink-400);
   width: 10px;
   pointer-events: none;
 }
 
 .large {
-  padding: 10px 35px 10px 10px;
-  background: var(--dark-gray);
+  padding: 12px 40px 12px 12px;
+  background: var(--night-850);
 
   & .arrow {
-    right: 13px;
+    right: 16px;
   }
 }

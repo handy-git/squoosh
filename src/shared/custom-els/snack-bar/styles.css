@@ -11,28 +11,32 @@ snack-bar {
 .snackbar {
   position: fixed;
   display: flex;
+  align-items: center;
   box-sizing: border-box;
   left: 50%;
   bottom: 24px;
   width: 344px;
   margin-left: -172px;
-  background: #2a2a2a;
-  border-radius: 2px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  --focus-ring: var(--accent-soft);
+  background: var(--night-800);
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   transform-origin: center;
-  color: #eee;
+  color: var(--ink-100);
+  font-size: 13px;
   z-index: 100;
   cursor: default;
   will-change: transform;
-  animation: snackbar-show 300ms ease forwards 1;
+  animation: snackbar-show 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards 1;
 }
 .snackbar[aria-hidden='true'] {
-  animation: snackbar-hide 300ms ease forwards 1;
+  animation: snackbar-hide 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards 1;
 }
 @keyframes snackbar-show {
   from {
     opacity: 0;
-    transform: scale(0.5);
+    transform: translateY(8px);
   }
 }
 @keyframes snackbar-hide {
@@ -48,59 +52,39 @@ snack-bar {
     bottom: 0;
     left: 0;
     margin-left: 0;
-    border-radius: 0;
+    border-radius: 8px 8px 0 0;
   }
 }
 
 .text {
   flex: 1 1 auto;
-  padding: 16px;
+  padding: 12px 16px;
   font-size: 100%;
 }
 
 .button {
   position: relative;
   flex: 0 1 auto;
-  padding: 8px;
-  height: 100%;
-  margin: auto 8px auto -8px;
+  padding: 8px 12px;
+  margin: 4px 4px 4px 0;
   min-width: 5em;
   background: none;
   border: none;
-  border-radius: 3px;
-  color: lightgreen;
-  font-weight: inherit;
-  letter-spacing: 0.05em;
+  border-radius: 6px;
+  color: var(--accent-soft);
+  font-weight: 500;
   font-size: 100%;
-  text-transform: uppercase;
   text-align: center;
   cursor: pointer;
-  overflow: hidden;
-  transition: background-color 200ms ease;
-  outline: none;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   text-decoration: none;
-}
-.button:hover {
-  background-color: rgba(0, 0, 0, 0.15);
-}
-.button:focus:before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 120%;
-  height: 0;
-  padding: 0 0 120%;
-  margin: -60% 0 0 -60%;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  transform-origin: center;
-  will-change: transform;
-  animation: focus-ring 300ms ease-out forwards 1;
-  pointer-events: none;
-}
-@keyframes focus-ring {
-  from {
-    transform: scale(0.01);
+
+  &:hover {
+    background-color: rgba(239, 233, 222, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }

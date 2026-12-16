@@ -63,7 +63,7 @@
 
 loading-spinner {
   --size: 28px;
-  --color: #4285f4;
+  --color: var(--accent-soft);
   --stroke-width: 3px;
   --delay: 300ms;
 

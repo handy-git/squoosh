@@ -1,31 +1,47 @@
 html {
-  --pink: #ff3385;
-  --hot-pink: #ff0066;
-  --white: #fff;
-  --black: #000;
-  --off-black: #1d1d1d;
-  --blue: #5fb4e4;
-  --dim-blue: #0a7bcc;
-  --deep-blue: #09f;
-  --light-blue: #76c8ff;
-  --less-light-gray: #bcbcbc;
-  --medium-light-gray: #d1d1d1;
-  --light-gray: #eaeaea;
-  --dark-gray: #333;
-  --dim-text: #343a3e;
-  --dark-text: #142630;
+  /* Warm paper ramp for the landing page */
+  --paper: #f7f4ee;
+  --paper-raised: #efe9df;
+  --ink-900: #1f1b16;
+  --ink-700: #5e554a;
+  --ink-500: #6f6659;
+  --line: rgba(31, 27, 22, 0.1);
+
+  /* Warm night ramp for the editor */
+  --night-950: #12110f;
+  --night-900: #161513;
+  --night-850: #1c1a18;
+  --night-800: #262421;
+  --ink-100: #efe9de;
+  --ink-300: #aaa398;
+  --ink-400: #8a847a;
+  --line-dark: rgba(239, 233, 222, 0.08);
+
+  /* Brand green, taken from the logo */
+  --accent: #2b6f2f;
+  --accent-strong: #1f5e24;
+  --accent-soft: #7cc47f;
+  --accent-wash: rgba(124, 196, 127, 0.14);
+
+  --focus-ring: var(--accent);
+
+  /* Legacy names, kept so existing components keep working */
+  --pink: var(--accent);
+  --hot-pink: var(--accent-strong);
+  --white: var(--ink-100);
+  --black: var(--night-950);
+  --off-black: var(--night-900);
+  --blue: var(--accent-soft);
+  --dim-blue: var(--accent);
+  --deep-blue: var(--accent-strong);
+  --light-blue: var(--accent-soft);
+  --less-light-gray: var(--ink-300);
+  --medium-light-gray: var(--ink-400);
+  --light-gray: var(--paper-raised);
+  --dark-gray: var(--night-800);
+  --dim-text: var(--ink-700);
+  --dark-text: var(--night-900);
 
   /* Old stuff: */
-  --button-fg: rgb(95, 180, 228);
-}
-
-@media (dynamic-range: high) {
-  @supports (color: oklch(0% 0 0)) {
-    html {
-      --pink: oklch(75% 0.3 3);
-      --hot-pink: oklch(65% 0.3 3);
-      --blue: oklch(75% 0.3 248);
-      --deep-blue: oklch(65% 0.3 248);
-    }
-  }
+  --button-fg: var(--accent-soft);
 }

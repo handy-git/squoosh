@@ -1,5 +1,5 @@
 .options-scroller {
-  --horizontal-padding: 15px;
+  --horizontal-padding: 16px;
   border-radius: var(--scroller-radius);
   overflow: hidden;
 
@@ -12,28 +12,29 @@
 }
 
 .options-title {
-  background-color: var(--main-theme-color);
-  color: var(--header-text-color);
+  background-color: var(--night-950);
+  color: var(--ink-300);
   margin: 0;
-  padding: 10px var(--horizontal-padding);
-  font-weight: bold;
-  font-size: 1.4rem;
-  border-bottom: 1px solid var(--off-black);
-  transition: all 300ms ease-in-out;
-  transition-property: background-color, color;
+  padding: 16px var(--horizontal-padding) 8px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  border-bottom: 0;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .original-image .options-title {
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--night-950);
+  color: var(--ink-300);
 }
 
 .option-text-first {
   display: grid;
   align-items: center;
-  grid-template-columns: 87px 1fr;
-  gap: 0.7em;
-  padding: 10px var(--horizontal-padding);
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+  padding: 8px var(--horizontal-padding);
 }
 
 .option-toggle {
@@ -41,34 +42,32 @@
   display: grid;
   align-items: center;
   grid-template-columns: 1fr auto;
-  gap: 0.7em;
-  padding: 10px var(--horizontal-padding);
+  gap: 12px;
+  padding: 12px var(--horizontal-padding);
 }
 
 .option-reveal {
   composes: option-toggle;
   grid-template-columns: auto 1fr;
-  gap: 1em;
-
-  border-top: 1px solid #fff4;
-
+  gap: 12px;
+  border-top: 1px solid var(--line-dark);
   transition-property: background-color;
-  transition-duration: 250ms;
+  transition-duration: 160ms;
 }
 
 .option-reveal:focus-within,
 .option-reveal:hover {
-  background-color: #fff2;
+  background-color: var(--night-850);
 }
 
 .option-one-cell {
   display: grid;
   grid-template-columns: 1fr;
-  padding: 10px var(--horizontal-padding);
+  padding: 8px var(--horizontal-padding);
 }
 
 .encoder-picker {
-  padding: 10px var(--horizontal-padding);
+  padding: 8px var(--horizontal-padding) 16px;
 }
 
 .encoder-grid {
@@ -79,69 +78,84 @@
 
 .encoder-button {
   display: grid;
-  gap: 3px;
-  min-height: 58px;
-  padding: 9px 10px;
-  border: 1px solid #fff2;
-  border-radius: 6px;
-  background: var(--dark-gray);
-  color: var(--white);
+  gap: 4px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  background: var(--night-850);
+  color: var(--ink-100);
   cursor: pointer;
   font: inherit;
   text-align: left;
-  box-shadow: inset 0 -2px 0 #0004;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
-.encoder-button:focus,
 .encoder-button:hover {
-  border-color: #fff7;
-  outline: none;
+  border-color: rgba(239, 233, 222, 0.18);
+  background: var(--night-800);
 }
 
 .encoder-button-selected {
-  border-color: var(--main-theme-color);
-  background: var(--main-theme-color);
-  color: var(--header-text-color);
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--ink-100);
 }
 
 .encoder-name {
-  font-weight: bold;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .encoder-hint {
-  font-size: 0.72rem;
-  line-height: 1.25;
-  opacity: 0.78;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ink-400);
+}
+
+.encoder-button-selected .encoder-hint {
+  color: var(--ink-300);
 }
 
 .encoder-loading {
-  border-radius: 6px;
-  background: var(--dark-gray);
-  color: var(--white);
-  padding: 10px;
+  border-radius: 8px;
+  background: var(--night-850);
+  color: var(--ink-300);
+  padding: 12px;
 }
 
 .section-enabler {
   composes: option-toggle;
-  background: var(--dark-gray);
-  padding: 15px var(--horizontal-padding);
-  border-bottom: 1px solid var(--off-black);
+  background: var(--night-850);
+  padding: 12px var(--horizontal-padding);
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .options-section {
-  background: var(--off-black);
+  background: var(--night-900);
 }
 
 .text-field {
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--night-950);
+  color: var(--ink-100);
   font: inherit;
-  border: none;
-  padding: 6px 6px 6px 10px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line-dark);
+  padding: 8px 12px;
   width: 100%;
   box-sizing: border-box;
-  border-radius: 4px;
+  border-radius: 8px;
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
 }
