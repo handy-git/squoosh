@@ -9,7 +9,7 @@
     "debug": "node --inspect-brk node_modules/.bin/rollup -c",
     "dev": "run-p watch serve",
     "watch": "rollup -cw",
-    "serve": "serve --config ../../../serve.json .tmp/build/static",
+    "serve": "serve --listen 5000 --config ../../../serve.json .tmp/build/static",
     "prepare": "husky install"
   },
   "devDependencies": {
@@ -22,6 +22,7 @@
     "@types/mime-types": "2.1.1",
     "@types/node": "16.11.1",
     "@web/rollup-plugin-import-meta-assets": "1.0.6",
+    "caniuse-lite": "1.0.30001835",
     "comlink": "4.3.0",
     "cssnano": "4.1.10",
     "dedent": "0.7.0",
@@ -46,7 +47,7 @@
     "preact-render-to-string": "5.1.11",
     "prettier": "2.4.1",
     "rollup": "2.38.0",
-    "serve": "11.3.2",
+    "serve": "14.2.8",
     "typescript": "4.4.4",
     "wasm-feature-detect": "1.2.11",
     "which": "2.0.2"
