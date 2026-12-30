@@ -54,6 +54,9 @@ importers:
       file-drop-element:
         specifier: 1.0.1
         version: 1.0.1
+      glob:
+        specifier: 7.2.3
+        version: 7.2.3
       husky:
         specifier: 7.0.2
         version: 7.0.2
